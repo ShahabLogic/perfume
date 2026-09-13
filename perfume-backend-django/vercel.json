@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "perfume_project/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "perfume_project/wsgi.py"
+    }
+  ]
+}
