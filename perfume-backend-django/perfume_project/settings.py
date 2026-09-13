@@ -67,7 +67,13 @@ ASGI_APPLICATION = 'perfume_project.asgi.application'
 # ---------------------------------------------------------------------------
 # Database (defaults to SQLite; switch to Postgres via env vars in production)
 # ---------------------------------------------------------------------------
-if config('DATABASE_HOST', default=''):
+import dj_database_url
+
+if config('DATABASE_URL', default=''):
+    DATABASES = {
+        'default': dj_database_url.parse(config('DATABASE_URL'))
+    }
+elif config('DATABASE_HOST', default=''):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
